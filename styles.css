@@ -1272,3 +1272,23 @@ body.dark-mode .course-card.is-blocked .course-state{
   background:color-mix(in srgb,var(--dept-color) 12%,#344357);
   border-color:color-mix(in srgb,var(--dept-color) 18%,#46566b);
 }
+
+
+/* v3.9 — prerequisite logic audit: explicit AND/OR and manual SIGA validation */
+.req-group-caption{
+  display:block;
+  margin:0 0 7px;
+  color:#718096;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.055em;
+}
+.req-token.siga.done{
+  border-color:#9acfb0;
+  background:#eff8f2;
+}
+body.dark-mode .req-group-caption{color:#a6b5c8}
+body.dark-mode .req-token.siga.done{
+  border-color:#426b56;
+  background:#20382f;
+}

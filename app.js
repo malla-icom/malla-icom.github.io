@@ -68,7 +68,11 @@
   function loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      return { statuses: saved.statuses || {}, external: saved.external || {} };
+      const external = saved.external || {};
+      // v3.9 treated Y/T helper sessions as unknown SIGA requirements.
+      // Remove any stale confirmations: Y = ayudantía, T = taller; neither is a prerequisite.
+      Object.keys(external).forEach(code => { if (/[YT]$/i.test(code)) delete external[code]; });
+      return { statuses: saved.statuses || {}, external };
     } catch { return { statuses: {}, external: {} }; }
   }
   function saveState() {
@@ -85,9 +89,15 @@
   function aliasesFor(code) {
     return data.courses.filter(c => (c.equivalencies || []).includes(code)).map(c => c.code);
   }
-  function isSigaCondition(code) {
-    // The PDF contains suffix-Y/T codes (e.g. MATE10Y, MATE10T) that are not courses in this plan.
-    return /[YT]$/.test(code);
+  function requirementsFor(course) {
+    // Y = ayudantía and T = taller. Both are complementary components
+    // taken with the base lecture, not independent prerequisites.
+    return (course.groups || [])
+      .map(group => group.filter(token => !/[YT]$/i.test(token)))
+      .filter(group => group.length > 0);
+  }
+  function hasAuxiliaryComponents(course) {
+    return /\b[A-Z0-9-]+[YT]\b/i.test(course.reqRaw || "");
   }
   function resolveRequirement(token, currentCourseCode) {
     const direct = findCourse(token);
@@ -101,22 +111,27 @@
     if (aliases.length > 1) {
       return {kind:"ambiguous", candidates:aliases, token};
     }
-    if (isSigaCondition(token)) return {kind:"siga", token};
     return {kind:"legacy", token};
   }
   function requirementSatisfied(token, currentCourseCode) {
     const resolved = resolveRequirement(token, currentCourseCode);
-    if (resolved.kind === "siga") return true; // shown as a SIGA condition, never treated as a course
+    if (resolved.kind === "ambiguous" || resolved.kind === "legacy") {
+      return state.external[token] === true;
+    }
     if (resolved.kind === "course") return statusOf(resolved.code) === "approved";
-    if (resolved.kind === "ambiguous") return state.external[token] === true;
-    return state.external[token] === true;
+    return false;
   }
   function evaluateGroup(group, currentCourseCode) {
     const resolved = group.map(token => resolveRequirement(token, currentCourseCode));
     const allSatisfied = group.every(token => requirementSatisfied(token, currentCourseCode));
     if (allSatisfied) return "satisfied";
-    const unresolvedLegacy = resolved.some(r => r.kind === "legacy" || r.kind === "ambiguous");
-    if (unresolvedLegacy) return "review";
+    // Solo queda en revisión si existe una clave no perteneciente a la malla
+    // que aún no se ha confirmado. Si ya se confirmó, pero falta un ramo del
+    // mismo grupo AND, el resultado correcto es bloqueado por prerrequisitos.
+    const unresolvedManual = resolved.some((r, index) =>
+      ["legacy", "ambiguous"].includes(r.kind) && state.external[group[index]] !== true
+    );
+    if (unresolvedManual) return "review";
     return "blocked";
   }
   function approvedCredits() {
@@ -131,11 +146,11 @@
     if (course.minCredits && approvedCredits() < course.minCredits) {
       return {key:"blocked",label:`Faltan ${course.minCredits - approvedCredits()} SCT`};
     }
-    const groups = course.groups || [];
+    const groups = requirementsFor(course);
     if (!groups.length) return {key:"available",label:"Disponible"};
     const results = groups.map(group => evaluateGroup(group, course.code));
     if (results.includes("satisfied")) return {key:"available",label:"Disponible"};
-    if (results.includes("review")) return {key:"review",label:"Revisar código externo"};
+    if (results.includes("review")) return {key:"review",label:"Verificar requisito en SIGA"};
     return {key:"blocked",label:"Faltan prerrequisitos"};
   }
   function courseTheme(course) {
@@ -273,9 +288,6 @@
         <span class="req-label"><strong>${target.name}</strong><small>${target.code} · ${stateLabel}</small>${aliasLabel}</span>
       </span>`;
     }
-    if (resolved.kind === "siga") {
-      return `<span class="req-token siga" title="Código auxiliar/condición de SIGA; no es una asignatura de esta malla"><span class="req-check">◇</span><span class="req-label"><strong>Condición SIGA</strong><small>${token}</small></span></span>`;
-    }
     if (resolved.kind === "ambiguous") {
       const candidates = resolved.candidates.map(code => {
         const candidate = findCourse(code);
@@ -290,10 +302,15 @@
     if (!course) return;
     const avail = availability(course);
     const personal = statusOf(code);
-    const groups = course.groups || [];
+    const groups = requirementsFor(course);
     let reqHtml = `<p class="muted">Este ramo no registra prerrequisitos en la columna del plan.</p>`;
     if (groups.length) {
-      reqHtml = groups.map((group, idx) => `<div class="req-group"><div>${group.map(token => tokenMarkup(token, course.code)).join('<span class="req-or">Y</span>')}</div>${idx < groups.length-1 ? '<div class="req-or" style="margin-top:7px;display:block">O BIEN</div>' : ''}</div>`).join("");
+      reqHtml = groups.map((group, idx) => {
+        const caption = groups.length > 1
+          ? `ALTERNATIVA ${idx + 1}${group.length > 1 ? " · DEBES CUMPLIR TODOS" : ""}`
+          : (group.length > 1 ? "DEBES CUMPLIR TODOS ESTOS REQUISITOS" : "PRERREQUISITO");
+        return `<div class="req-group"><small class="req-group-caption">${caption}</small><div>${group.map(token => tokenMarkup(token, course.code)).join('<span class="req-or">Y</span>')}</div>${idx < groups.length-1 ? '<div class="req-or" style="margin-top:7px;display:block">O BIEN</div>' : ''}</div>`;
+      }).join("");
       const externalTokens = [...new Set(groups.flat())].filter(t => {
         const kind = resolveRequirement(t, course.code).kind;
         return kind === "legacy" || kind === "ambiguous";
@@ -302,15 +319,14 @@
         reqHtml += `<div class="req-note"><b>Códigos que no son ramos de esta malla:</b> el PDF conserva referencias de planes anteriores o códigos externos. No se agregaron como asignaturas ni se les inventó una equivalencia. Si ya confirmaste su cumplimiento en tu historial SIGA, puedes validarlos aquí.</div>`;
         reqHtml += externalTokens.map(t => `<label class="external-check"><input type="checkbox" data-external="${t}" ${state.external[t] ? "checked" : ""}><span>Confirmo que cumplo el código externo <b>${t}</b> según mi historial SIGA.</span></label>`).join("");
       }
-      const sigaTokens = [...new Set(groups.flat())].filter(t => resolveRequirement(t, course.code).kind === "siga");
-      if (sigaTokens.length) {
-        reqHtml += `<div class="siga-note"><b>Condiciones/códigos auxiliares SIGA:</b> ${sigaTokens.join(", ")}. No son asignaturas de los 10 semestres, por lo que no aparecen como ramos ni suman SCT.</div>`;
-      }
     }
     if (course.minCredits) {
       reqHtml += `<div class="req-group"><b>Requisito adicional:</b> ${course.minCredits} SCT aprobados. Actualmente tienes ${approvedCredits()} SCT aprobados. ${approvedCredits() >= course.minCredits ? '<span class="pill green">Cumplido</span>' : '<span class="pill amber">Pendiente</span>'}</div>`;
     }
     if (course.reqInterpretation) reqHtml += `<div class="req-note">${course.reqInterpretation}</div>`;
+    const auxiliaryNote = hasAuxiliaryComponents(course)
+      ? `<div class="req-note"><b>Ayudantías y talleres:</b> las terminaciones Y (ayudantía) y T (taller) que aparecen en el texto original son actividades complementarias de esta cátedra. No son prerrequisitos y no se consideran para determinar la disponibilidad.</div>`
+      : "";
     const equivalencies = (course.equivalencies || []).length ? course.equivalencies.map(e => `<span class="equiv-chip">${e}</span>`).join("") : `<span class="muted">Sin equivalencias individuales indicadas.</span>`;
     const electiveText = course.equivGroup ? `<p class="muted">Este ramo utiliza ${course.equivGroup}. Asignaturas aceptadas según observaciones del PDF:</p><div class="equiv-list">${data.freeElectives.map(e=>`<span class="equiv-chip">${e}</span>`).join("")}</div>` : "";
     const personalLabel = personal === "approved" ? "Aprobado" : personal === "inprogress" ? "En curso" : "Pendiente";
@@ -322,7 +338,7 @@
       <div class="detail-section"><h4>Tu estado académico</h4><div class="status-control"><select id="courseStatus"><option value="pending" ${personal==='pending'?'selected':''}>Pendiente</option><option value="inprogress" ${personal==='inprogress'?'selected':''}>En curso</option><option value="approved" ${personal==='approved'?'selected':''}>Aprobado</option></select><span class="muted">También puedes usar el círculo de la tarjeta para aprobarlo con un clic.</span></div></div>
       <div class="detail-section"><h4>Prerrequisitos del PDF</h4>${reqHtml}</div>
       <div class="detail-section"><h4>Equivalencias</h4><div class="equiv-list">${equivalencies}</div>${course.equivNote ? `<p class="muted" style="margin-top:8px">${course.equivNote}</p>` : ""}${electiveText}</div>
-      <div class="detail-section"><h4>Texto original del requisito</h4><p class="muted">${course.reqRaw || "Sin requisito indicado."}</p></div>
+      <div class="detail-section"><h4>Referencia original del PDF</h4><p class="muted">${course.reqRaw || "Sin requisito indicado."}</p>${auxiliaryNote}</div>
     </div>`;
     $("#courseStatus").addEventListener("change", (e) => {
       state.statuses[code] = e.target.value;

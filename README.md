@@ -1,4 +1,4 @@
-# Plan de Carrera · Ingeniería Comercial USM — v3.8
+# Plan de Carrera · Ingeniería Comercial USM — v4.0
 
 ## Actualización v1.3
 
@@ -8,7 +8,7 @@ Esta versión incorpora:
 - Malla sin barra de desplazamiento horizontal: 10 columnas en pantallas amplias y distribución en filas en pantallas más pequeñas.
 - La tarjeta completa marca/desmarca la aprobación; el nombre del ramo queda tachado cuando está aprobado.
 - Botón pequeño “i” para abrir los detalles y prerrequisitos del ramo.
-- Separación entre prerrequisitos que son asignaturas del plan, códigos auxiliares SIGA (sufijos Y/T) y códigos externos o de planes anteriores.
+- Separación entre prerrequisitos que son asignaturas del plan y códigos externos o de planes anteriores. Los sufijos Y/T se reconocen como ayudantías/talleres complementarios y no como requisitos.
 - Resolución automática de equivalencias declaradas en el propio PDF cuando son inequívocas.
 - Los códigos externos no se agregan como ramos; se pueden confirmar manualmente en el detalle cuando no hay una equivalencia oficial inequívoca.
 - Orden visual de asignaturas por departamento en cada semestre.
@@ -26,11 +26,11 @@ Esta versión incorpora:
 
 ## Importante sobre los prerrequisitos
 
-Los requisitos se transcriben de la columna del PDF. Si el código coincide con una asignatura del plan, se valida con el estado de esa asignatura. Si coincide con una equivalencia única declarada en el mismo PDF, se vincula a esa asignatura. Los códigos con sufijo Y/T se muestran como condiciones auxiliares SIGA, no como ramos. Otros códigos externos o de planes anteriores se identifican y requieren confirmación en el historial SIGA; no se les inventa una equivalencia.
+Los requisitos se transcriben de la columna del PDF. Si el código coincide con una asignatura del plan, se valida con el estado de esa asignatura. Si coincide con una equivalencia única declarada en el mismo PDF, se vincula a esa asignatura. Los sufijos Y/T identifican ayudantías y talleres asociados a la cátedra base; no son prerrequisitos y se excluyen de la evaluación. Otros códigos externos o de planes anteriores se identifican y requieren confirmación en el historial SIGA cuando no existe equivalencia inequívoca en el PDF.
 
 La disponibilidad calculada es orientativa y no sustituye la validación de SIGA o Secretaría de Estudios. En particular, ICS315 contiene códigos ICS213 y HAH103 que no aparecen en esta malla; ICS399 contiene ICS387 como alternativa externa y exige además 143 SCT aprobados. Confirma esos casos con Secretaría.
 
-El progreso se conserva en el almacenamiento local del navegador. Usa Exportar respaldo para guardarlo antes de cambiar de dispositivo o navegador.
+El progreso se conserva en el almacenamiento local de ese navegador y dispositivo; no se sincroniza automáticamente entre dispositivos.
 
 
 ## Ajustes v1.5
@@ -181,3 +181,36 @@ Se elimina de la leyenda el mensaje «✓ en el círculo = marcar como aprobado�
 - El borde lateral conserva el color departamental para reconocer el área sin confundir el estado.
 - La etiqueta de requisito pendiente recibe el mismo matiz discreto.
 - Se aplica el mismo criterio al modo oscuro.
+
+
+## Auditoría documental y lógica v4.0
+
+### Créditos según plan07.pdf (05/12/2026)
+El PDF muestra 0 SCT en cinco asignaturas: ICS164, ICS233, ICS166, ICS700 e ICS701. Se conservan como 0 porque ese es el dato de la fuente. El campo global del PDF indica 0 SCT para el plan, pero los totales semestrales suman 261 SCT; la aplicación mantiene 261.
+
+### Interpretación de conectores
+- `+` se interpreta como AND: todos los tokens de un mismo grupo deben cumplirse.
+- `ó` se interpreta como OR: basta con cumplir una de las alternativas completas.
+- En ICS399, los 143 SCT aprobados se mantienen como requisito adicional junto con la alternativa de asignatura; la agrupación se conserva como interpretación provisional hasta confirmar con SIGA/Secretaría.
+
+### Corrección Y/T
+`Y` identifica ayudantías y `T` talleres asociados a la cátedra base. Son actividades complementarias y no prerrequisitos. Se eliminan de la lógica AND/OR, se conserva el texto literal del PDF para consulta y el detalle del ramo explica su significado. Ya no se solicita confirmación manual de esos sufijos.
+
+### Cursos con alternativas OR o requisito compuesto
+- INF303: ICI292 OR INF130.
+- IQA161: ICS161 OR ICO-012A.
+- ICS70825: (ICS161 AND ICS111) OR ICS70425.
+- MAT034: MAT013 OR MAT023 OR MATE25, después de excluir MAT034Y (ayudantía).
+- ICS294: MAT033 OR MAT034.
+- ICS31125: ICS263 OR ICS31025.
+- ICS316: ICS214 OR ICS213.
+- ICS244: ICS141 OR ICS140.
+- ICS296: ICS295 OR ICS010.
+- ICS315: ICS213 AND HAH103 AND ICS244.
+- ICS399: ICS387 OR ICS701, además del requisito de 143 SCT según la interpretación provisional registrada.
+
+## Corrección académica v4.0
+- `Y` significa ayudantía y `T` significa taller; ambos son componentes complementarios de la cátedra con la misma sigla base, no prerrequisitos.
+- Se eliminaron todos los tokens Y/T de la lógica AND/OR. El texto original del PDF se conserva y se explica en el detalle del ramo.
+- Se quitaron las casillas manuales de confirmación Y/T y se limpian confirmaciones antiguas guardadas en el navegador.
+- Los créditos 0 de cinco ramos se conservan porque aparecen así en el PDF. Los totales semestrales suman 261 SCT.

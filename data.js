@@ -8,7 +8,7 @@ window.PLAN_DATA = {
     "totalCredits": 261,
     "sourceDate": "05/12/2026",
     "source": "Plan de Estudios PDF entregado por el usuario",
-    "requirementPolicy": "Los códigos que aparecen en requisitos pero no pertenecen a las 58 asignaturas se muestran como códigos SIGA/planes anteriores, no como ramos de la malla. Solo se vinculan automáticamente cuando el propio PDF declara una equivalencia inequívoca."
+    "requirementPolicy": "Los sufijos Y y T identifican ayudantías y talleres asociados a la cátedra base; son actividades complementarias y no prerrequisitos, por lo que se excluyen de la evaluación. Los demás códigos que no pertenecen a las 58 asignaturas se muestran como referencias externas o de planes anteriores; solo se vinculan automáticamente cuando el PDF declara una equivalencia inequívoca."
   },
   "semesterTotals": [
     31,
@@ -30,11 +30,7 @@ window.PLAN_DATA = {
       "semester": 1,
       "department": "Ingeniería Comercial",
       "reqRaw": "ICS111Y",
-      "groups": [
-        [
-          "ICS111Y"
-        ]
-      ],
+      "groups": [],
       "equivalencies": [
         "ICS001",
         "ICS751"
@@ -47,12 +43,7 @@ window.PLAN_DATA = {
       "semester": 1,
       "department": "Matemática",
       "reqRaw": "MATE10Y + MATE10T",
-      "groups": [
-        [
-          "MATE10Y",
-          "MATE10T"
-        ]
-      ],
+      "groups": [],
       "equivalencies": [
         "MAT021",
         "MATE10-"
@@ -112,11 +103,7 @@ window.PLAN_DATA = {
       "semester": 1,
       "department": "Informática",
       "reqRaw": "INF130Y",
-      "groups": [
-        [
-          "INF130Y"
-        ]
-      ],
+      "groups": [],
       "equivalencies": [
         "INF001A",
         "INF130-"
@@ -131,8 +118,7 @@ window.PLAN_DATA = {
       "reqRaw": "MATE10 + MATE20Y",
       "groups": [
         [
-          "MATE10",
-          "MATE20Y"
+          "MATE10"
         ]
       ],
       "equivalencies": [
@@ -223,7 +209,6 @@ window.PLAN_DATA = {
       "reqRaw": "MATE11Y + MATE10",
       "groups": [
         [
-          "MATE11Y",
           "MATE10"
         ]
       ],
@@ -241,10 +226,8 @@ window.PLAN_DATA = {
       "reqRaw": "MATE25Y + MATE11 + MATE20 + MATE25T",
       "groups": [
         [
-          "MATE25Y",
           "MATE11",
-          "MATE20",
-          "MATE25T"
+          "MATE20"
         ]
       ],
       "equivalencies": [
@@ -338,10 +321,8 @@ window.PLAN_DATA = {
       "reqRaw": "MATE26T + MATE25 + MATE20 + MATE26Y",
       "groups": [
         [
-          "MATE26T",
           "MATE25",
-          "MATE20",
-          "MATE26Y"
+          "MATE20"
         ]
       ],
       "equivalencies": [
@@ -555,16 +536,13 @@ window.PLAN_DATA = {
       "reqRaw": "MAT013 + MAT034Y ó MAT034Y + MAT023 ó MATE25 + MAT034Y",
       "groups": [
         [
-          "MAT013",
-          "MAT034Y"
+          "MAT013"
         ],
         [
-          "MAT034Y",
           "MAT023"
         ],
         [
-          "MATE25",
-          "MAT034Y"
+          "MATE25"
         ]
       ],
       "equivalencies": [
