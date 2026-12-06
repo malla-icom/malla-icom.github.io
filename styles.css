@@ -1237,3 +1237,38 @@ body.dark-mode .course-card.is-blocked .course-state{
   background:#344357;
   border-color:#46566b;
 }
+
+
+/* v3.8 — neutral grey for blocked courses, subtly tinted by department */
+.course-card.is-blocked{
+  background:linear-gradient(
+    112deg,
+    color-mix(in srgb,var(--dept-color) 7%,#e9edf2),
+    color-mix(in srgb,var(--dept-color) 4%,#f3f5f7) 82%
+  );
+  border-color:color-mix(in srgb,var(--dept-color) 13%,#d5dce5);
+  border-left-color:color-mix(in srgb,var(--dept-color) 62%,#aeb8c5);
+  filter:none;
+  opacity:1;
+}
+.course-card.is-blocked .course-state{
+  color:color-mix(in srgb,var(--dept-color) 35%,#68788d);
+  background:color-mix(in srgb,var(--dept-color) 7%,#e1e6ec);
+  border:1px solid color-mix(in srgb,var(--dept-color) 10%,#d6dee7);
+}
+
+body.dark-mode .course-card.is-blocked{
+  background:linear-gradient(
+    112deg,
+    color-mix(in srgb,var(--dept-color) 12%,#273447),
+    color-mix(in srgb,var(--dept-color) 7%,#202d40) 82%
+  );
+  border-color:color-mix(in srgb,var(--dept-color) 17%,#3a4a5f);
+  border-left-color:color-mix(in srgb,var(--dept-color) 62%,#78869a);
+  opacity:1;
+}
+body.dark-mode .course-card.is-blocked .course-state{
+  color:color-mix(in srgb,var(--dept-color) 35%,#c2cede);
+  background:color-mix(in srgb,var(--dept-color) 12%,#344357);
+  border-color:color-mix(in srgb,var(--dept-color) 18%,#46566b);
+}

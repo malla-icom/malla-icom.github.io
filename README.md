@@ -1,4 +1,4 @@
-# Plan de Carrera · Ingeniería Comercial USM — v3.7
+# Plan de Carrera · Ingeniería Comercial USM — v3.8
 
 ## Actualización v1.3
 
@@ -174,3 +174,10 @@ Se elimina de la leyenda el mensaje «✓ en el círculo = marcar como aprobado�
 - El fondo disponible usa un tono pastel más visible del color departamental y su etiqueta también adopta ese color.
 - Los ramos con prerrequisitos pendientes siguen en gris neutro para mantener una diferencia clara.
 - El modo oscuro conserva el mismo criterio con tonos adaptados al fondo oscuro.
+
+
+## Ajustes v3.8
+- Los ramos con prerrequisitos pendientes mantienen una base gris, con un matiz muy sutil del color de su departamento.
+- El borde lateral conserva el color departamental para reconocer el área sin confundir el estado.
+- La etiqueta de requisito pendiente recibe el mismo matiz discreto.
+- Se aplica el mismo criterio al modo oscuro.
