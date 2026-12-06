@@ -1,4 +1,4 @@
-# Plan de Carrera · Ingeniería Comercial USM — v3.5
+# Plan de Carrera · Ingeniería Comercial USM — v3.6
 
 ## Actualización v1.3
 
@@ -159,3 +159,11 @@ Se elimina de la leyenda el mensaje «✓ en el círculo = marcar como aprobado�
 - Corrección del selector CSS de la leyenda de estados: estaba apuntando a un hijo directo, pero el elemento está anidado dentro de `.legend-row`.
 - En escritorio, las leyendas de estados y departamentos comparten ahora el mismo eje vertical, sin apilar los departamentos.
 - Se conserva el apilado de leyendas en móvil para evitar compresión.
+
+
+## Ajustes v3.6
+- Los ramos disponibles para tomar tienen un fondo azul suave más visible y una etiqueta de estado azul.
+- Los ramos que todavía requieren prerrequisitos usan un fondo gris neutro y una etiqueta diferenciada.
+- Los ramos que requieren revisión externa se distinguen con un tono ámbar.
+- Se mantiene el color de departamento en el borde lateral de cada ramo.
+- Se ajustan los mismos estados para el modo oscuro.

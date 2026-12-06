@@ -1078,3 +1078,92 @@ body.dark-mode .semester-grid::-webkit-scrollbar-thumb{background:#60748f;border
     line-height:1 !important;
   }
 }
+
+
+/* v3.6 — stronger visual distinction between available and prerequisite-blocked courses */
+.course-card.is-available{
+  background:linear-gradient(112deg,
+    color-mix(in srgb,#dceaff 78%,var(--dept-bg)),
+    #f2f7ff 82%);
+  border-color:color-mix(in srgb,var(--dept-color) 25%,#bfd4ef);
+  opacity:1;
+}
+.course-card.is-available .course-state{
+  color:#2d68ad;
+  background:#e1edfc;
+  border-radius:5px;
+  padding:3px 6px;
+  font-weight:700;
+}
+
+.course-card.is-blocked{
+  background:linear-gradient(112deg,#e9edf2,#f3f5f7 82%);
+  border-color:#d5dce5;
+  border-left-color:color-mix(in srgb,var(--dept-color) 62%,#aeb8c5);
+  filter:none;
+  opacity:1;
+}
+.course-card.is-blocked .course-code{
+  color:color-mix(in srgb,var(--dept-color) 58%,#748197);
+}
+.course-card.is-blocked .course-name{
+  color:#526174;
+}
+.course-card.is-blocked .course-state{
+  color:#68788d;
+  background:#e1e6ec;
+  border-radius:5px;
+  padding:3px 6px;
+  font-weight:700;
+}
+
+.course-card.is-review{
+  background:linear-gradient(112deg,#fff2df,#fffaf3 82%);
+  border-color:#e7c99d;
+}
+.course-card.is-review .course-state{
+  color:#986622;
+  background:#ffefd6;
+  border-radius:5px;
+  padding:3px 6px;
+  font-weight:700;
+}
+
+body.dark-mode .course-card.is-available{
+  background:linear-gradient(112deg,
+    color-mix(in srgb,#4b8de8 24%,#1a283b),
+    #1c3048 82%);
+  border-color:#3d5c80;
+  border-left-color:var(--dept-color);
+  opacity:1;
+}
+body.dark-mode .course-card.is-available .course-state{
+  color:#c1dcff;
+  background:#294568;
+}
+
+body.dark-mode .course-card.is-blocked{
+  background:linear-gradient(112deg,#273447,#202d40 82%);
+  border-color:#3a4a5f;
+  border-left-color:color-mix(in srgb,var(--dept-color) 62%,#78869a);
+  opacity:1;
+}
+body.dark-mode .course-card.is-blocked .course-code{
+  color:color-mix(in srgb,var(--dept-color) 58%,#aab8cb);
+}
+body.dark-mode .course-card.is-blocked .course-name{
+  color:#b3c0d2;
+}
+body.dark-mode .course-card.is-blocked .course-state{
+  color:#c2cede;
+  background:#344357;
+}
+
+body.dark-mode .course-card.is-review{
+  background:linear-gradient(112deg,#3b3024,#2d2930 82%);
+  border-color:#765b37;
+}
+body.dark-mode .course-card.is-review .course-state{
+  color:#f0c98e;
+  background:#51402b;
+}
