@@ -1167,3 +1167,73 @@ body.dark-mode .course-card.is-review .course-state{
   color:#f0c98e;
   background:#51402b;
 }
+
+
+/* v3.7 — available courses use their own department palette, not a generic blue */
+.course-card.is-available{
+  background:linear-gradient(
+    112deg,
+    color-mix(in srgb,var(--dept-color) 17%,var(--dept-bg)),
+    color-mix(in srgb,var(--dept-bg) 78%,white) 86%
+  );
+  border-color:color-mix(in srgb,var(--dept-color) 35%,white);
+  border-left-color:var(--dept-color);
+  opacity:1;
+}
+.course-card.is-available .course-code{
+  color:color-mix(in srgb,var(--dept-color) 88%,#334155);
+}
+.course-card.is-available .course-state{
+  color:color-mix(in srgb,var(--dept-color) 88%,#26364a);
+  background:color-mix(in srgb,var(--dept-color) 13%,white);
+  border:1px solid color-mix(in srgb,var(--dept-color) 20%,white);
+  border-radius:5px;
+  padding:3px 6px;
+  font-weight:700;
+}
+
+/* Blocked courses remain neutral grey so their status is unmistakable. */
+.course-card.is-blocked{
+  background:linear-gradient(112deg,#e9edf2,#f3f5f7 82%);
+  border-color:#d5dce5;
+  border-left-color:color-mix(in srgb,var(--dept-color) 62%,#aeb8c5);
+  filter:none;
+  opacity:1;
+}
+.course-card.is-blocked .course-state{
+  color:#68788d;
+  background:#e1e6ec;
+  border:1px solid #d6dee7;
+}
+
+/* Same department-based distinction in dark mode. */
+body.dark-mode .course-card.is-available{
+  background:linear-gradient(
+    112deg,
+    color-mix(in srgb,var(--dept-color) 29%,#1b2738),
+    color-mix(in srgb,var(--dept-color) 13%,#202d40) 88%
+  );
+  border-color:color-mix(in srgb,var(--dept-color) 40%,#34445a);
+  border-left-color:var(--dept-color);
+  opacity:1;
+}
+body.dark-mode .course-card.is-available .course-code{
+  color:color-mix(in srgb,var(--dept-color) 70%,#e4ebf5);
+}
+body.dark-mode .course-card.is-available .course-state{
+  color:color-mix(in srgb,var(--dept-color) 52%,#f0f4fa);
+  background:color-mix(in srgb,var(--dept-color) 25%,#26364a);
+  border-color:color-mix(in srgb,var(--dept-color) 38%,#34445a);
+}
+
+body.dark-mode .course-card.is-blocked{
+  background:linear-gradient(112deg,#273447,#202d40 82%);
+  border-color:#3a4a5f;
+  border-left-color:color-mix(in srgb,var(--dept-color) 62%,#78869a);
+  opacity:1;
+}
+body.dark-mode .course-card.is-blocked .course-state{
+  color:#c2cede;
+  background:#344357;
+  border-color:#46566b;
+}

@@ -1,4 +1,4 @@
-# Plan de Carrera · Ingeniería Comercial USM — v3.6
+# Plan de Carrera · Ingeniería Comercial USM — v3.7
 
 ## Actualización v1.3
 
@@ -167,3 +167,10 @@ Se elimina de la leyenda el mensaje «✓ en el círculo = marcar como aprobado�
 - Los ramos que requieren revisión externa se distinguen con un tono ámbar.
 - Se mantiene el color de departamento en el borde lateral de cada ramo.
 - Se ajustan los mismos estados para el modo oscuro.
+
+
+## Ajustes v3.7
+- Los ramos disponibles recuperan el color propio de su departamento: Matemática, Ingeniería Comercial, Informática, Ingeniería Química y Ambiental, Ingeniería en Diseño, Estudios Humanísticos y DEFIDER.
+- El fondo disponible usa un tono pastel más visible del color departamental y su etiqueta también adopta ese color.
+- Los ramos con prerrequisitos pendientes siguen en gris neutro para mantener una diferencia clara.
+- El modo oscuro conserva el mismo criterio con tonos adaptados al fondo oscuro.
